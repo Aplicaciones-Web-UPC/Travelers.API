@@ -4,7 +4,7 @@
 /// Response resource for Plan, excluding IsDefault as required.
 /// </summary>
 /// <remarks>
-/// Implementado por: [Tu Nombre y Apellidos]
+/// Implementado por: Juan Carlos Angulo
 /// </remarks>
 public class PlanResource
 {

@@ -21,7 +21,7 @@ public static class ModelBulderExtension
         {
             t.HasCheckConstraint("ck_plans_max_users_positive", "max_users > 0");
             t.HasCheckConstraint("ck_plans_is_default_zero_or_one", "is_default in (0,1)");
-            t.HasCheckConstraint("ck_plans_monetization_valid", "monetization_strategy_id in (1,2,3,4)");
+            t.HasCheckConstraint("ck_plans_monetization_valid", "monetization_strategy_id in (1,2,3,4,5,6,7,8,9)");
         });
         var plan = builder.Entity<Plan>();
         plan.HasKey(p => p.Id);

@@ -7,7 +7,7 @@ namespace Travelers.API.Suscriptions.Domain.Model.Aggregate;
 /// Aggregate root representing a subscription Plan.
 /// </summary>
 /// <remarks>
-/// Implementado por: [Tu Nombre y Apellidos]
+/// Implementado por: Juan Carlos Angulo
 /// </remarks>
 public class Plan : AuditableEntity
 {

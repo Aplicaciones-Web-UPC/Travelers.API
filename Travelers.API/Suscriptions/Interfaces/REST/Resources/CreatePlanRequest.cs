@@ -6,7 +6,7 @@ namespace Travelers.API.Suscriptions.Interfaces.REST.Resources;
 /// Request payload to create a new Plan.
 /// </summary>
 /// <remarks>
-/// Implementado por: [Tu Nombre y Apellidos]
+/// Implementado por: Juan Carlos Angulo
 /// </remarks>
 public class CreatePlanRequest
 {

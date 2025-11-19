@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Swashbuckle.AspNetCore.Annotations;
 using Travelers.API.Shared.Infrastructure.Persistence.EFC.Configuration;
 using Travelers.API.Suscriptions.Domain.Model.Aggregate;
 using Travelers.API.Suscriptions.Domain.Model.ValueObjects;
@@ -14,7 +15,9 @@ namespace Travelers.API.Suscriptions.Interfaces.REST.Resources;
 /// Desarrollado por: Juan Carlos Angulo
 /// </remarks>
 [ApiController]
+[Produces("application/json")]
 [Route("api/v1/plans")]
+[SwaggerTag("Plans management endpoints")]
 public class PlansController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -30,6 +33,8 @@ public class PlansController : ControllerBase
     /// Obtiene todos los planes.
     /// </summary>
     [HttpGet]
+    [SwaggerOperation(Summary = "Get all plans", Description = "Recupera la lista completa de planes (sin isDefault en el response).")]
+    [SwaggerResponse(StatusCodes.Status200OK, "OK", typeof(IEnumerable<PlanResource>))]
     [ProducesResponseType(typeof(IEnumerable<PlanResource>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<PlanResource>>> GetAllAsync()
     {
@@ -50,6 +55,9 @@ public class PlansController : ControllerBase
     /// Obtiene un plan por id.
     /// </summary>
     [HttpGet("{id:int}")]
+    [SwaggerOperation(Summary = "Get plan by id", Description = "Recupera un plan por su id.")]
+    [SwaggerResponse(StatusCodes.Status200OK, "OK", typeof(PlanResource))]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Not Found")]
     [ProducesResponseType(typeof(PlanResource), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PlanResource>> GetByIdAsync(int id)
@@ -72,6 +80,10 @@ public class PlansController : ControllerBase
     /// <param name="request">Datos del plan</param>
     /// <returns>201 Created con el recurso del plan o error</returns>
     [HttpPost]
+    [SwaggerOperation(Summary = "Create a new plan", Description = "Crea un nuevo plan aplicando reglas de negocio: no duplicados por name, maxUsers>0, isDefault único y monetizationStrategyId válido.")]
+    [SwaggerResponse(StatusCodes.Status201Created, "Created", typeof(PlanResource))]
+    [SwaggerResponse(StatusCodes.Status400BadRequest, "Bad Request")]
+    [SwaggerResponse(StatusCodes.Status409Conflict, "Conflict")]
     [ProducesResponseType(typeof(PlanResource), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -96,6 +108,11 @@ public class PlansController : ControllerBase
     /// Actualiza un plan existente.
     /// </summary>
     [HttpPut("{id:int}")]
+    [SwaggerOperation(Summary = "Update a plan", Description = "Actualiza los datos de un plan existente aplicando validaciones de negocio.")]
+    [SwaggerResponse(StatusCodes.Status200OK, "OK", typeof(PlanResource))]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Not Found")]
+    [SwaggerResponse(StatusCodes.Status400BadRequest, "Bad Request")]
+    [SwaggerResponse(StatusCodes.Status409Conflict, "Conflict")]
     [ProducesResponseType(typeof(PlanResource), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -145,6 +162,9 @@ public class PlansController : ControllerBase
     /// Elimina un plan existente.
     /// </summary>
     [HttpDelete("{id:int}")]
+    [SwaggerOperation(Summary = "Delete a plan", Description = "Elimina un plan por id.")]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "No Content")]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Not Found")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteAsync(int id)

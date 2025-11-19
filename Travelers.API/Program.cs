@@ -7,7 +7,8 @@ using Travelers.API.Suscriptions.Application.Internal.CommandServices;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers(options => options.Conventions.Add(new KebabCaseRouteNamingConvention()));
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
@@ -25,8 +26,11 @@ builder.Services.AddSwaggerGen(c =>
         Title = "Travelers API - Subscriptions",
         Version = "v1",
         Description = "Plans endpoint (POST) with business rules",
-        Contact = new OpenApiContact { Name = "[Tu Nombre y Apellidos]" }
+        Contact = new OpenApiContact { Name = "Juan Carlos Angulo" }
     });
+    // Enable swagger annotations (attributes like [SwaggerOperation])
+    c.EnableAnnotations();
+
     var xmlFile = "Travelers.API.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
     if (File.Exists(xmlPath)) c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);

@@ -4,7 +4,7 @@
 /// Base class for auditable entities with creation and last update timestamps.
 /// </summary>
 /// <remarks>
-/// Implementado por: [Tu Nombre y Apellidos]
+/// Implementado por: Juan Carlos Angulo
 /// </remarks>
 public abstract class AuditableEntity
 {
