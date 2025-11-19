@@ -21,12 +21,7 @@
     <ItemGroup>
       <Folder Include="Suscriptions\Application\Internal\EventHandlers\" />
       <Folder Include="Suscriptions\Application\Internal\QueryServices\" />
-      <Folder Include="Suscriptions\Domain\Model\Commands\" />
-      <Folder Include="Suscriptions\Domain\Model\Events\" />
-      <Folder Include="Suscriptions\Domain\Model\Queries\" />
-      <Folder Include="Suscriptions\Domain\Services\" />
       <Folder Include="Suscriptions\Infrastructure\Persistence\EFC\Repositories\" />
-      <Folder Include="Suscriptions\Interfaces\REST\Transform\" />
     </ItemGroup>
 
 </Project>
